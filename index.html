@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ITS ITE</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: black;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Background */
+.bg {
+  position: fixed;
+  inset: 0;
+  background: url("") center/cover no-repeat;
+  filter: brightness(0.4);
+  z-index: 0;
+  pointer-events: none; /* 🔥 الحل */
+}
+
+/* Electric flash */
+.flash {
+  position: fixed;
+  inset: 0;
+  background: cyan;
+  opacity: 0;
+  animation: flash 1s ease-out;
+  z-index: 1;
+  pointer-events: none; /* 🔥 الحل */
+}
+
+@keyframes flash {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.container {
+  position: relative;
+  z-index: 5;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  background: rgba(0,0,0,0.65);
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 0 30px cyan;
+}
+
+.card h1 {
+  color: white;
+  margin-bottom: 20px;
+}
+
+/* Buttons */
+.social a {
+  display: block;
+  margin: 12px 0;
+  padding: 14px 35px;
+  border-radius: 40px;
+  color: white;
+  text-decoration: none;
+  border: 2px solid cyan;
+  transition: all 0.3s ease;
+}
+
+.social a:hover {
+  background: cyan;
+  color: black;
+  transform: scale(1.1);
+  box-shadow: 0 0 20px cyan;
+}
+
+.social a:active {
+  transform: scale(0.95);
+}
+
+/* Floating balls */
+.ball {
+  position: fixed;
+  bottom: -10px;
+  background: cyan;
+  border-radius: 50%;
+  opacity: 0.7;
+  animation: floatUp linear infinite;
+  pointer-events: none; /* مهم */
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+<div class="flash"></div>
+
+<div class="container">
+  <div class="card">
+    <h1>ITE</h1>
+
+    <div class="social">
+      <a href="https://discord.gg/4E9HTrTJKW" target="_blank">Discord</a>
+      <a href="https://www.tiktok.com/@xd.ux" target="_blank">TikTok</a>
+      <a href="https://www.instagram.com/vofa_11" target="_blank">Instagram</a>
+    </div>
+  </div>
+</div>
+
+<script>
+function createBall() {
+  const ball = document.createElement("div");
+  ball.className = "ball";
+  const size = Math.random() * 6 + 4;
+  ball.style.width = size + "px";
+  ball.style.height = size + "px";
+  ball.style.left = Math.random() * window.innerWidth + "px";
+  ball.style.animationDuration = Math.random() * 4 + 4 + "s";
+  document.body.appendChild(ball);
+
+  setTimeout(() => ball.remove(), 8000);
+}
+setInterval(createBall, 180);
+</script>
+
+</body>
+</html>
